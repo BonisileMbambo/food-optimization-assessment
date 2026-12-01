@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/AppHost/">
+    <Project Path="AppHost/FoodOptimizer.AppHost.csproj" />
+  </Folder>
   <Folder Name="/backend/">
     <Project Path="backend/FoodOptimizer.Api/FoodOptimizer.Api.csproj" />
   </Folder>

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UserSecretsId>e87a42e6-f9ef-4086-a57d-d98d5fa54a14</UserSecretsId>
+
+    <AspireUseCliBundle>true</AspireUseCliBundle>
+    <AspireCliInvocationMode>Path</AspireCliInvocationMode>
+    <AspireCliPath>$(USERPROFILE)\.dotnet\tools\aspire.cmd</AspireCliPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.AppHost" Version="17.0.0" />
+    <PackageReference Include="Aspire.Hosting.Dotnet" Version="17.0.0" />
+    <PackageReference Include="Aspire.Hosting.JavaScript" Version="17.0.0" />
+  </ItemGroup>
+
+</Project>
