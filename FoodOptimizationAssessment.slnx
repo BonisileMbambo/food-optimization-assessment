@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/backend/">
+    <Project Path="backend/FoodOptimizer.Api/FoodOptimizer.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FoodOptimizer.Tests/FoodOptimizer.Tests.csproj" />
+  </Folder>
+</Solution>

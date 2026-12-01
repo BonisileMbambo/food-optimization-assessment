@@ -1,0 +1,119 @@
+
+<div class="container">
+  <header class="header">
+    <div>
+      <h1>🍽️ Food Optimizer</h1>
+      <p>Make the most of your available ingredients.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="inventory-section">
+      <div class="section-heading">
+        <div>
+          <h2>Ingredient Inventory</h2>
+          <p>Adjust the quantities available to you.</p>
+        </div>
+        <span class="ingredient-count">
+          {{ ingredients.length }} Ingredients
+        </span>
+      </div>
+
+      <div class="ingredient-grid">
+        @for (ingredient of ingredients; track ingredient.name; let i = $index) {
+          <div class="ingredient-card">
+            <label [for]="'ingredient-' + i">
+              {{ ingredient.name }}
+            </label>
+
+            <div class="quantity-control">
+              <button
+                type="button"
+                (click)="updateQuantity(i, ingredient.quantity - 1)"
+                [disabled]="ingredient.quantity <= 0">
+                −
+              </button>
+
+              <input
+                [id]="'ingredient-' + i"
+                type="number"
+                min="0"
+                [ngModel]="ingredient.quantity"
+                (ngModelChange)="updateQuantity(i, $event)"
+              />
+
+              <button
+                type="button"
+                (click)="updateQuantity(i, ingredient.quantity + 1)">
+                +
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="action-section">
+        <button
+          type="button"
+          class="optimize-button"
+          (click)="optimize()"
+          [disabled]="loading">
+          {{ loading ? 'Optimizing...' : 'Optimize Recipes' }}
+        </button>
+
+        <p>Find the maximum number of people you can feed with your ingredients.</p>
+      </div>
+
+      @if (errorMessage) {
+        <div class="error-message">
+          {{ errorMessage }}
+        </div>
+      }
+
+      @if (result) {
+        <section class="results-section">
+          <h2>Optimization Results</h2>
+
+          <div class="total-result">
+            <span>Maximum People Fed</span>
+            <strong>{{ result.totalPeopleFed }}</strong>
+            <span>People</span>
+          </div>
+
+          <h3>Recommended Recipes</h3>
+
+          <div class="result-list">
+            @for (recipe of result.recipeQuantities | keyvalue; track recipe.key) {
+              <div class="result-row">
+                <span>{{ recipe.key }}</span>
+                <strong>{{ recipe.value }}</strong>
+              </div>
+            }
+          </div>
+
+          <h3>Ingredients Used</h3>
+
+          <div class="result-list">
+            @for (ingredient of result.ingredientsUsed | keyvalue; track ingredient.key) {
+              <div class="result-row">
+                <span>{{ ingredient.key }}</span>
+                <strong>{{ ingredient.value }}</strong>
+              </div>
+            }
+          </div>
+
+          <h3>Remaining Ingredients</h3>
+
+          <div class="result-list">
+            @for (ingredient of result.remainingIngredients | keyvalue; track ingredient.key) {
+              <div class="result-row">
+                <span>{{ ingredient.key }}</span>
+                <strong>{{ ingredient.value }}</strong>
+              </div>
+            }
+          </div>
+        </section>
+      }
+    </section>
+  </main>
+</div>
